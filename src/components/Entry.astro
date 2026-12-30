@@ -1,0 +1,16 @@
+---
+import { type Lang, pick } from '../data/i18n';
+import type { Entry } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  entry: Entry;
+}
+
+const { lang, entry } = Astro.props;
+---
+
+<div class="entry">
+  <small>{pick(entry.date, lang)}</small>
+  <div><strong>{pick(entry.title, lang)}</strong><p>{pick(entry.detail, lang)}</p></div>
+</div>
