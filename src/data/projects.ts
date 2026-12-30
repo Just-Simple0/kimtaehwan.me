@@ -77,8 +77,8 @@ export const projects: Project[] = [
     homeShots: [replicaEvidence, replicaVoice],
     detail: {
       description: {
-        en: 'Replica, a four-person capstone project: an AI twin chat app grounded in records the user confirmed. Kim Taehwan was PM, worked on the AI and is first author of the UCWIT2026 paper.',
-        ko: '4인 캡스톤 프로젝트 Replica: 사용자가 확정한 기록에 근거해 답하는 AI 트윈 대화 앱. 김태환은 PM과 AI 개발을 맡았고 UCWIT2026 논문의 제1저자입니다.',
+        en: 'Replica, a four-person capstone project: an AI twin chat app that answers from the records people upload. Kim Taehwan was PM, worked on the AI and is first author of the UCWIT2026 paper.',
+        ko: '4인 캡스톤 프로젝트 Replica: 사용자가 올린 기록을 바탕으로 답하는 AI 트윈 대화 앱. 김태환은 PM과 AI 개발을 맡았고 UCWIT2026 논문의 제1저자입니다.',
       },
       question: { en: 'Can a voice live on in conversation?', ko: '목소리와 대화 기록으로 다시 이야기를 나눌 수 있을까?' },
       role: {
@@ -92,8 +92,8 @@ export const projects: Project[] = [
           ko: 'Replica는 세상을 떠난 사람의 대화와 녹음을 간직한 사람을 위한 앱입니다. 그 기록을 바탕으로 AI 트윈과 글이나 음성으로 대화할 수 있습니다.',
         },
         {
-          en: 'The risk is a reply that sounds right but is not: one person’s experience, or a made-up detail, told as the deceased person’s own memory. So the app treats only records the user has confirmed as evidence for personal facts.',
-          ko: '위험한 것은 그럴듯하지만 틀린 답입니다. 다른 사람의 경험이나 지어낸 이야기를 고인의 기억처럼 말할 수 있습니다. 그래서 앱은 사용자가 확정한 기록만 개인적인 사실의 근거로 삼습니다.',
+          en: 'The risk is a reply that sounds right but is not: one person’s experience, or a made-up detail, told as the deceased person’s own memory. So personal facts should come only from confirmed records, and the search for evidence only covers records that are confirmed and consented to.',
+          ko: '위험한 것은 그럴듯하지만 틀린 답입니다. 다른 사람의 경험이나 지어낸 이야기를 고인의 기억처럼 말할 수 있습니다. 그래서 개인적인 사실은 확정된 기록에서만 가져오도록 했고, 근거 검색도 확정되고 사용 동의를 받은 기록만 대상으로 합니다.',
         },
         {
           en: 'Constraints: the answer model had to be 8B parameters or smaller to run on a single 48 GB GPU, and for privacy the evaluation used synthetic Korean records instead of anyone’s real records.',
@@ -106,8 +106,8 @@ export const projects: Project[] = [
           ko: '앱, 서버, 데이터베이스와 평가 결과는 팀 전체의 성과입니다. 팀원들이 Flutter 앱, 앱과 서버를 잇는 API 연동, 데이터베이스를 맡았습니다.',
         },
         {
-          en: 'I managed the project, set up the team’s collaboration tools (issue templates, Notion integration) and shared CI, and worked on the AI side: retrieval with context restoration, the personalized reply format and the evaluation setup.',
-          ko: '저는 PM으로 프로젝트를 관리하고, 이슈 템플릿과 Notion 연동 같은 협업 도구와 공통 CI를 구축했습니다. AI 쪽에서는 문맥을 복원하는 검색, 개인화 답변 형식, 평가 환경을 맡았습니다.',
+          en: 'My part, as the repository lists it: project management, the team’s collaboration tools and shared CI, and AI development and its connection to the backend.',
+          ko: '저장소에 적힌 제 담당은 프로젝트 관리(PM), 팀 협업 도구와 공통 CI, 그리고 AI 개발과 백엔드 연동입니다.',
         },
         {
           en: 'I am first author of the UCWIT2026 paper (poster P-09) that reports the team’s evaluation.',
@@ -129,7 +129,7 @@ export const projects: Project[] = [
           ],
         },
         {
-          title: { en: 'Show the excerpt behind each reply', ko: '답변마다 근거가 된 대목을 보여 주기' },
+          title: { en: 'Show the excerpts a reply cites', ko: '답변이 인용한 대목을 보여 주기' },
           body: [
             {
               en: 'The model returns the numbers of the excerpts it used. The server checks that they are in range and not repeated, and the app shows only those excerpts with the file name, date and quoted text, so the user can compare the reply with the original.',
@@ -168,6 +168,10 @@ export const projects: Project[] = [
         {
           en: 'Voice replies use a synthesized voice from a configurable provider; transcribing uploaded recordings is still a mock implementation.',
           ko: '음성 답변은 설정한 공급자의 합성 음성을 쓰며, 올린 녹음 파일을 글로 옮기는 기능은 아직 모의 구현입니다.',
+        },
+        {
+          en: 'Text records are confirmed automatically when first processed; only edited transcripts go through a review step.',
+          ko: '글 기록은 처음 처리할 때 자동으로 확정되며, 검토 단계를 거치는 것은 수정한 전사문뿐입니다.',
         },
         {
           en: 'Consent for each record is the uploader’s own confirmation; the app cannot prove that other people in the record agreed.',
@@ -217,12 +221,12 @@ export const projects: Project[] = [
       },
       question: { en: 'What happens at the handout counter?', ko: '푸드마켓에서 물품을 나눌 때 어떤 기록이 필요할까?' },
       role: {
-        en: 'Sole developer: counter web app, handout API and Windows installer',
-        ko: '단독 개발: 창구 웹 화면, 제공 기록 API, Windows 설치 프로그램',
+        en: 'Developer: counter web app, handout API and Windows installer',
+        ko: '개발: 창구 웹 화면, 제공 기록 API, Windows 설치 프로그램',
       },
       team: {
-        en: 'Personal project; every commit in the repository is mine',
-        ko: '개인 프로젝트, 저장소의 커밋은 모두 제가 작성',
+        en: 'Personal project; all 65 commits in the repository are under my author name',
+        ko: '개인 프로젝트, 저장소 커밋 65개가 모두 제 작성자명',
       },
       problem: [
         {
@@ -240,8 +244,8 @@ export const projects: Project[] = [
       ],
       scope: [
         {
-          en: 'I built it alone: the React counter screens, the Express API that records handouts, the PostgreSQL schema and the Windows installer that bundles the app, Node.js, PostgreSQL and the service wrapper.',
-          ko: '혼자 만들었습니다. React 창구 화면, 제공 내역을 기록하는 Express API, PostgreSQL 스키마, 그리고 앱과 Node.js, PostgreSQL, 서비스 실행기를 묶은 Windows 설치 프로그램까지 맡았습니다.',
+          en: 'I built the React counter screens, the Express API that records handouts, and the Windows installer that bundles the app, Node.js, PostgreSQL and the service wrapper.',
+          ko: 'React 창구 화면, 제공 내역을 기록하는 Express API, 그리고 앱과 Node.js, PostgreSQL, 서비스 실행기를 묶은 Windows 설치 프로그램을 만들었습니다.',
         },
       ],
       decisions: [
@@ -274,7 +278,7 @@ export const projects: Project[] = [
           ko: '창구 화면에서 제공 내역을 기록하고, 분류별 한도를 넘으면 확인을 받으며 30점을 넘는 제공은 막습니다. 직원은 원하는 기간의 제공 내역과 방문 기록을 엑셀로 받을 수 있습니다. 전체 시스템은 Windows 설치 파일 하나로 설치됩니다.',
         },
         {
-          en: 'The first version is still in daily use; the move to this new version was in progress as of December 2026.',
+          en: 'Staff still use the first version; the move to this new version was in progress as of December 2026.',
           ko: '첫 버전은 지금도 현장에서 쓰고 있고, 새 버전으로의 이전은 2026년 12월 기준 진행 중입니다.',
         },
       ],
@@ -285,8 +289,8 @@ export const projects: Project[] = [
           ko: '모든 기능이 오프라인은 아닙니다. 공휴일 조회는 외부 API를 쓰고, 실패하면 기본 규칙으로 대신합니다.',
         },
         {
-          en: 'Only backup files are encrypted; the live database and exported Excel files are not.',
-          ko: '암호화되는 것은 백업 파일뿐이며, 운영 중인 데이터베이스와 내보낸 엑셀 파일은 암호화되지 않습니다.',
+          en: 'Encryption is verified for backup files only, not for the live database or exported Excel files.',
+          ko: '암호화가 확인된 것은 백업 파일뿐이며, 운영 중인 데이터베이스나 내보낸 엑셀 파일의 암호화는 확인되지 않았습니다.',
         },
         {
           en: 'The backup check decrypts the file and checks its size; it does not restore it into a database and compare.',
@@ -337,7 +341,7 @@ export const projects: Project[] = [
       },
       question: { en: 'How do you put four assistants to work?', ko: 'AI 비서 넷에게 한곳에서 일을 맡기려면?' },
       role: { en: 'Design and implementation', ko: '설계와 구현' },
-      team: { en: 'Personal project; every commit in the repository is mine', ko: '개인 프로젝트, 저장소의 커밋은 모두 제가 작성' },
+      team: { en: 'Personal project; all 63 commits in the repository are under my author name', ko: '개인 프로젝트, 저장소 커밋 63개가 모두 제 작성자명' },
       problem: [
         {
           en: 'When work is spread over several AI assistants, it is hard to see what was sent, what is still waiting and what has come back.',
@@ -373,7 +377,7 @@ export const projects: Project[] = [
           ],
         },
         {
-          title: { en: 'Retrying never sends the task twice', ko: '다시 보내도 작업은 한 번만' },
+          title: { en: 'A retry with the same key returns the same task', ko: '같은 키로 다시 보내면 같은 작업을 돌려주기' },
           body: [
             {
               en: 'A task can be accepted while the response to the sender is lost. Each task can carry an idempotency key that is unique per assistant: retrying with the same key returns the existing task without sending it again, and reusing the key with different content is rejected as a conflict.',
@@ -407,8 +411,8 @@ export const projects: Project[] = [
           ko: '원장은 암호화하지 않은 SQLite이며 파일 권한을 소유자로 제한하지만, 같은 사용자로 실행되는 다른 앱과는 분리되지 않습니다.',
         },
         {
-          en: 'Release builds are not signed or notarized, and the Slack route cannot read files or attachments.',
-          ko: '배포 파일은 서명과 공증을 거치지 않았고, Slack 경로는 파일과 첨부를 읽지 못합니다.',
+          en: 'The Slack route cannot read files or attachments.',
+          ko: 'Slack 경로는 파일과 첨부를 읽지 못합니다.',
         },
       ],
       shots: [nunchiBanner],

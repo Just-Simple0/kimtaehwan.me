@@ -25,6 +25,7 @@ button:hover,button:active,a:active{background:var(--wash)}
 svg{flex:none}
 .skip{position:absolute;left:var(--gutter);top:var(--s);padding:0 var(--l);background:var(--action);color:var(--on);border-radius:var(--radius);transform:translateY(-200%)}
 .skip:focus{transform:none}
+.skip:hover{color:var(--on)}
 .top,.intro,nav,.row,.entry,footer{display:flex;align-items:center;gap:var(--gap)}
 .top,footer{justify-content:space-between}
 .top{font-weight:700;letter-spacing:var(--track);border-bottom:var(--hair);padding-bottom:var(--s)}
