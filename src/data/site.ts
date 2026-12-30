@@ -63,11 +63,6 @@ export const otherWork: OtherWork[] = [
     picture: { file: 'aitop', width: 1280, height: 320, alt: { en: 'AI_TOP_100 customer-support agent banner', ko: 'AI_TOP_100 상담 에이전트 배너' } },
   },
   {
-    name: { en: 'Syllva', ko: 'Syllva' },
-    detail: { en: 'Local-first desktop study library · Python', ko: '학습 자료를 로컬에 우선 저장하는 데스크톱 서재 · Python' },
-    repo: 'Syllva',
-  },
-  {
     name: { en: 'LG Aimers 9', ko: 'LG Aimers 9기' },
     detail: {
       en: 'Pitch-control probability model · LightGBM + CatBoost stacking · leaderboard score 848.64 → 1029.23',
