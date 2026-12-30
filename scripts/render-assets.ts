@@ -49,6 +49,7 @@ function resumeHtml(lang: Lang) {
       <div class="contact">
         <a href="mailto:${contact.email}">${contact.email}</a><br>
         <a href="${contact.github}">${host(contact.github)}</a><br>
+<a href="${contact.linkedin}">${host(contact.linkedin)}</a><br>
         <a href="${contact.site}">${host(contact.site)}</a>
       </div>
     </header>

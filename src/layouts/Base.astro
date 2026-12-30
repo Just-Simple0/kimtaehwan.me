@@ -79,6 +79,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <footer>
       <h2>{pick(labels.contact, lang)}</h2>
       <a href={`mailto:${contact.email}`}>{contact.email} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
+      <a href={contact.linkedin}>linkedin.com/in/kim-taehwan</a>
     </footer>
     <script is:inline>
       (() => {

@@ -3,6 +3,7 @@ import type { Text } from './i18n';
 export const contact = {
   email: 'ktw021030@gmail.com',
   github: 'https://github.com/Just-Simple0',
+  linkedin: 'https://www.linkedin.com/in/kim-taehwan',
   site: 'https://kimtaehwan.me',
 };
 
