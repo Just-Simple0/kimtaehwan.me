@@ -55,8 +55,8 @@ const nunchiBanner: Shot = {
   height: 672,
   alt: { en: 'nunchi project banner', ko: 'nunchi 프로젝트 배너' },
   caption: {
-    en: 'Project banner. The repository has no screenshots of the CLI or dashboard yet.',
-    ko: '프로젝트 배너. 저장소에는 아직 CLI나 대시보드 화면이 없습니다.',
+    en: 'The nunchi banner: five pairs of eyes watching one task note',
+    ko: 'nunchi 배너: 눈 다섯 쌍이 작업 메모 하나를 지켜보는 그림',
   },
 };
 
