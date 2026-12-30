@@ -20,7 +20,7 @@ export const profile = {
 
 export const labels = {
   resume: { en: 'Resume', ko: '이력서' },
-  github: { en: 'GitHub', ko: '깃허브' },
+  github: { en: 'GitHub', ko: 'GitHub' },
   email: { en: 'Email', ko: '이메일' },
   selected: { en: 'Selected projects', ko: '주요 프로젝트' },
   other: { en: 'Other work', ko: '그 밖의 작업' },
@@ -74,7 +74,7 @@ export const otherWork: OtherWork[] = [
   },
   {
     name: { en: 'EV charger assistant', ko: '전기차 충전기 도우미' },
-    detail: { en: 'Two-person RAG project · NAVER Cloud Academy', ko: '네이버클라우드 아카데미에서 두 명이 만든 RAG 도우미' },
+    detail: { en: 'Two-person RAG project · NAVER Cloud Academy', ko: 'NAVER Cloud 아카데미에서 두 명이 만든 RAG 도우미' },
     repo: 'naver-clova-project',
   },
 ];
@@ -114,7 +114,7 @@ export const certification: Entry[] = [
 export const training: Entry[] = [
   {
     date: { en: '2026.06 – 2026.07', ko: '2026.06 – 2026.07' },
-    title: { en: 'NAVER Cloud Academy · Sovereign AI Advanced', ko: '네이버클라우드 아카데미 · 소버린 AI Advanced' },
+    title: { en: 'NAVER Cloud Academy · Sovereign AI Advanced', ko: 'NAVER Cloud 아카데미 · 소버린 AI Advanced' },
     detail: { en: 'Kyungpook National University · completed with honors', ko: '경북대학교 · 우수 수료' },
   },
   {
