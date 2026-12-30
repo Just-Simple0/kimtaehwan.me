@@ -1,0 +1,23 @@
+{
+  "name": "kimtaehwan.me",
+  "type": "module",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "assets": "bun scripts/render-assets.ts"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "3.7.8",
+    "astro": "7.5.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "pdf-lib": "1.17.1",
+    "playwright-core": "1.66.1",
+    "typescript": "6.0.3"
+  }
+}

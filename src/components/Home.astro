@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from './Arrow.astro';
+import Entry from './Entry.astro';
+import { type Lang, pathFor, pick } from '../data/i18n';
+import { projects } from '../data/projects';
+import { certification, contact, education, experience, labels, otherWork, profile, publication, training } from '../data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = (text: { en: string; ko: string }) => pick(text, lang);
+const name = t(profile.name);
+const role = t(profile.role);
+---
+
+<Base lang={lang} path="" title={`${name} — ${role}`} description={t(profile.description)}>
+  <div class="intro" slot="intro">
+    <img class="portrait" src={profile.portrait} alt="" width="144" height="144" />
+    <div><h1>{name}</h1><p>{role}</p></div>
+    <nav aria-label={lang === 'en' ? 'Profile links' : '프로필 링크'}>
+      <a href={`/resume-${lang}.pdf`} class="resume">
+        {t(labels.resume)}
+        <svg aria-hidden="true" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3"></path></svg>
+      </a>
+      <a href={contact.github}>{t(labels.github)} <Arrow /></a>
+      <a href={`mailto:${contact.email}`}>{t(labels.email)} <Arrow /></a>
+    </nav>
+  </div>
+
+  <section>
+    <h2>{t(labels.selected)}</h2>
+    <div class="projects">
+      {
+        projects.map((project) => (
+          <article>
+            <div class="caption">
+              <h3><a href={pathFor(lang, `projects/${project.slug}`)}>{project.title}</a></h3>
+              <a class="repo" href={project.repo} aria-label={`${project.title} — ${t(labels.github)}`}>{t(labels.github)} <Arrow /></a>
+            </div>
+            <div class="story">
+              <p>{t(project.need)} {t(project.result)}</p>
+              <small>{project.stack}</small>
+              <div class:list={['shots', { phones: project.homeShots.length > 1 }]}>
+                {project.homeShots.map((shot) => (
+                  <img src={`/images/shots/${shot.file}`} alt={t(shot.alt)} width={shot.width} height={shot.height} loading="lazy" />
+                ))}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section>
+    <h2>{t(labels.other)}</h2>
+    {
+      otherWork.map((work) => (
+        <div class:list={['row', { 'with-pic': work.picture }]}>
+          <a href={`${contact.github}/${work.repo}`}>{t(work.name)} <Arrow /></a>
+          <span>
+            {t(work.detail)}
+            {work.picture &&
+              ['light', 'dark'].map((mode) => (
+                <img class={`thumb ${mode}`} src={`/images/shots/${work.picture!.file}-${mode}.svg`} alt={t(work.picture!.alt)} width={work.picture!.width} height={work.picture!.height} loading="lazy" />
+              ))}
+          </span>
+        </div>
+      ))
+    }
+  </section>
+
+  <section><h2>{t(labels.education)}</h2>{education.map((entry) => <Entry lang={lang} entry={entry} />)}</section>
+  <section><h2>{t(labels.experience)}</h2>{experience.map((entry) => <Entry lang={lang} entry={entry} />)}</section>
+  <section><h2>{t(labels.certification)}</h2>{certification.map((entry) => <Entry lang={lang} entry={entry} />)}</section>
+  <section><h2>{t(labels.training)}</h2>{training.map((entry) => <Entry lang={lang} entry={entry} />)}</section>
+  <section>
+    <h2>{t(labels.publication)}</h2>
+    <div class="entry">
+      <small>{t(publication.date)}</small>
+      <div>
+        <strong><a href={publication.url}>{t(publication.venue)} <Arrow /></a></strong>
+        <p>{t(publication.title)}</p>
+        <p>{t(publication.about)} {t(publication.result)}</p>
+      </div>
+    </div>
+  </section>
+</Base>

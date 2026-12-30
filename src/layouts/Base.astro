@@ -1,0 +1,105 @@
+---
+import '../styles/site.css';
+import { type Lang, pathFor, pick } from '../data/i18n';
+import { contact, labels, profile } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  /** Path without language prefix, e.g. '' or 'projects/replica'. null when the page has no twin (404). */
+  path: string | null;
+  title: string;
+  description: string;
+}
+
+const { lang, path, title, description } = Astro.props;
+const canonical = path === null ? undefined : new URL(pathFor(lang, path), Astro.site).href;
+const ogImage = new URL('/og.png', Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem('theme'); } catch {}
+        if (theme !== 'dark' && theme !== 'light') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {
+      path !== null &&
+        ['en', 'ko'].map((l) => (
+          <link rel="alternate" hreflang={l} href={new URL(pathFor(l as Lang, path), Astro.site).href} />
+        ))
+    }
+    {path !== null && <link rel="alternate" hreflang="x-default" href={new URL(pathFor('en', path), Astro.site).href} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#201f1a" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={pick(profile.name, lang)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${pick(profile.name, lang)} — ${pick(profile.role, lang)}`} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'ko_KR'} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : '본문으로 건너뛰기'}</a>
+    <header>
+      <div class="top">
+        <a class="home" href={pathFor(lang)}>{profile.handle}</a>
+        <div class="switch">
+          <a class="lang" href={pathFor('en', path ?? '')} hreflang="en" lang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          <span aria-hidden="true">/</span>
+          <a class="lang" href={pathFor('ko', path ?? '')} hreflang="ko" lang="ko" aria-label="한국어" aria-current={lang === 'ko' ? 'true' : undefined}>KO</a>
+          <button class="theme" type="button" aria-label={pick(labels.themeToDark, lang)} data-to-dark={pick(labels.themeToDark, lang)} data-to-light={pick(labels.themeToLight, lang)}>
+            <svg class="moon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path></svg>
+            <svg class="sun" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+          </button>
+        </div>
+      </div>
+      <slot name="intro" />
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <h2>{pick(labels.contact, lang)}</h2>
+      <a href={`mailto:${contact.email}`}>{contact.email} <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
+    </footer>
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const button = document.querySelector('.theme');
+        const dark = matchMedia('(prefers-color-scheme: dark)');
+        const label = () => button.setAttribute('aria-label', root.dataset.theme === 'dark' ? button.dataset.toLight : button.dataset.toDark);
+        const stored = () => { try { return localStorage.getItem('theme'); } catch { return null; } };
+        button.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          try { localStorage.setItem('theme', next); } catch {}
+          root.dataset.theme = next;
+          label();
+        });
+        dark.addEventListener('change', () => {
+          if (stored()) return;
+          root.dataset.theme = dark.matches ? 'dark' : 'light';
+          label();
+        });
+        label();
+      })();
+    </script>
+  </body>
+</html>
