@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { labels, profile } from '../data/site';
+---
+
+<Base lang="en" path={null} title={`${labels.notFoundTitle.en} — ${profile.name.en}`} description={labels.notFoundBody.en}>
+  <div class="notfound" slot="intro">
+    <h1>404</h1>
+    <p>{labels.notFoundTitle.en}. {labels.notFoundBody.en}</p>
+    <p lang="ko">{labels.notFoundTitle.ko}. {labels.notFoundBody.ko}</p>
+    <nav>
+      <a class="resume" href="/">{labels.notFoundHome.en}</a>
+      <a href="/ko/" lang="ko">{labels.notFoundHome.ko}</a>
+    </nav>
+  </div>
+</Base>

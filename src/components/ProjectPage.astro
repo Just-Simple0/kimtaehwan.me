@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Arrow from './Arrow.astro';
+import { type Lang, type Text, pathFor, pick } from '../data/i18n';
+import type { Project } from '../data/projects';
+import { labels, profile } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  project: Project;
+}
+
+const { lang, project } = Astro.props;
+const t = (text: Text) => pick(text, lang);
+const { detail } = project;
+const heading = {
+  role: { en: 'Role', ko: '역할' },
+  team: { en: 'Team', ko: '팀' },
+  stack: { en: 'Stack', ko: '기술' },
+  problem: { en: 'Problem and constraints', ko: '문제와 제약' },
+  scope: { en: 'My role and team scope', ko: '맡은 일과 팀 범위' },
+  decisions: { en: 'Technical decisions', ko: '기술 결정' },
+  results: { en: 'Results', ko: '결과' },
+  limits: { en: 'Limits', ko: '한계' },
+  screens: { en: 'Screenshots', ko: '화면' },
+} satisfies Record<string, Text>;
+---
+
+<Base lang={lang} path={`projects/${project.slug}`} title={`${project.title} — ${t(profile.name)}`} description={t(detail.description)}>
+  <a class="back" href={pathFor(lang)} slot="intro">← {t(labels.backHome)}</a>
+  <div class="project-head" slot="intro">
+    <h1>{project.title}</h1>
+    <p>{t(detail.question)}</p>
+    <dl class="facts">
+      <dt>{t(heading.role)}</dt><dd>{t(detail.role)}</dd>
+      <dt>{t(heading.team)}</dt><dd>{t(detail.team)}</dd>
+      <dt>{t(heading.stack)}</dt><dd>{project.stack}</dd>
+      <dt>{t(labels.repository)}</dt><dd><a href={project.repo}>{project.repo.replace('https://', '')} <Arrow /></a></dd>
+    </dl>
+  </div>
+
+  <section class="prose">
+    <h2>{t(heading.problem)}</h2>
+    {detail.problem.map((p) => <p>{t(p)}</p>)}
+  </section>
+
+  <section class="prose">
+    <h2>{t(heading.scope)}</h2>
+    {detail.scope.map((p) => <p>{t(p)}</p>)}
+  </section>
+
+  <section>
+    <h2>{t(heading.decisions)}</h2>
+    {
+      detail.decisions.map((d) => (
+        <article class="decision">
+          <h3>{t(d.title)}</h3>
+          <div class="prose">{d.body.map((p) => <p>{t(p)}</p>)}</div>
+        </article>
+      ))
+    }
+  </section>
+
+  <section class="prose">
+    <h2>{t(heading.results)}</h2>
+    {detail.results.map((p) => <p>{t(p)}</p>)}
+    <h2 class="sub">{t(heading.limits)}</h2>
+    <ul>{detail.limits.map((p) => <li>{t(p)}</li>)}</ul>
+  </section>
+
+  <section>
+    <h2>{t(heading.screens)}</h2>
+    <div class="gallery">
+      {
+        detail.shots.map((shot) => (
+          <figure class:list={{ phone: shot.phone, wide: !shot.phone && shot.width > 1000 }}>
+            <img src={`/images/shots/${shot.file}`} alt={t(shot.alt)} width={shot.width} height={shot.height} loading="lazy" />
+            {shot.caption && <figcaption>{t(shot.caption)}</figcaption>}
+          </figure>
+        ))
+      }
+    </div>
+  </section>
+</Base>
