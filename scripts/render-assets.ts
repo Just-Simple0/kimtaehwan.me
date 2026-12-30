@@ -24,7 +24,7 @@ function resumeHtml(lang: Lang) {
     <section><h2>${t(heading)}</h2>${list
       .map((e) => `<div class="row"><span class="date">${t(e.date)}</span><div><strong>${t(e.title)}</strong> · ${t(e.detail)}</div></div>`)
       .join('')}</section>`;
-  return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>
+  return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${t(profile.name)} — ${t(labels.resume)}</title><style>
     @page{size:A4;margin:12mm 14mm}
     *{box-sizing:border-box;margin:0}
     body{font:9pt/1.42 ${font};color:${ink};font-variant-numeric:tabular-nums;${lang === 'ko' ? 'word-break:keep-all;' : ''}}
