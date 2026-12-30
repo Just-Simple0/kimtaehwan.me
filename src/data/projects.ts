@@ -225,8 +225,8 @@ export const projects: Project[] = [
         ko: '개발: 창구 웹 화면, 제공 기록 API, Windows 설치 프로그램',
       },
       team: {
-        en: 'Personal project; all 65 commits in the repository are under my author name',
-        ko: '개인 프로젝트, 저장소 커밋 65개가 모두 제 작성자명',
+        en: 'Personal project',
+        ko: '개인 프로젝트',
       },
       problem: [
         {
@@ -341,7 +341,7 @@ export const projects: Project[] = [
       },
       question: { en: 'How do you put four assistants to work?', ko: 'AI 비서 넷에게 한곳에서 일을 맡기려면?' },
       role: { en: 'Design and implementation', ko: '설계와 구현' },
-      team: { en: 'Personal project; all 63 commits in the repository are under my author name', ko: '개인 프로젝트, 저장소 커밋 63개가 모두 제 작성자명' },
+      team: { en: 'Personal project', ko: '개인 프로젝트' },
       problem: [
         {
           en: 'When work is spread over several AI assistants, it is hard to see what was sent, what is still waiting and what has come back.',
