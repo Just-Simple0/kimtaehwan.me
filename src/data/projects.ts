@@ -234,8 +234,8 @@ export const projects: Project[] = [
           ko: '첫 버전은 사회복무 중이던 2025년 8월에 시작했고 지금도 현장에서 씁니다. 이 저장소는 그 POS를 옮겨 갈 새 버전이며, 설계 문서는 이전 POS를 Firebase 기반으로 설명합니다.',
         },
         {
-          en: 'Constraints: one shared Windows office PC also acts as the server, staff should be able to keep working on it when the internet is down, and customer records hold personal data such as name, birth date, contact and address. A printed install guide is written for readers who are not used to computers.',
-          ko: '제약: 여러 직원이 함께 쓰는 Windows 사무용 PC 한 대가 서버를 겸하고, 인터넷이 끊겨도 그 PC에서 업무를 이어 갈 수 있어야 합니다. 고객 기록에는 이름, 생년월일, 연락처, 주소 같은 개인정보가 들어갑니다. 컴퓨터에 익숙하지 않은 사람을 위한 인쇄용 설치 안내서도 따로 둡니다.',
+          en: 'Constraints: one shared Windows office PC also acts as the server, staff should be able to keep working on it when the internet is down, and customer records hold personal data such as names, contact details and addresses. A printed install guide is written for readers who are not used to computers.',
+          ko: '제약: 여러 직원이 함께 쓰는 Windows 사무용 PC 한 대가 서버를 겸하고, 인터넷이 끊겨도 그 PC에서 업무를 이어 갈 수 있어야 합니다. 고객 기록에는 이름, 연락처, 주소 같은 개인정보가 들어갑니다. 컴퓨터에 익숙하지 않은 사람을 위한 인쇄용 설치 안내서도 따로 둡니다.',
         },
       ],
       scope: [
