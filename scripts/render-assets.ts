@@ -12,7 +12,15 @@ const escape = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const host = (url: string) => url.replace(/^https?:\/\//, '');
 
-const font = `"Avenir Next","Apple SD Gothic Neo",sans-serif`;
+const font = `Pretendard,sans-serif`;
+const fontFaces = (
+  await Promise.all(
+    ([['Regular', 400], ['Medium', 500], ['SemiBold', 600], ['Bold', 700], ['ExtraBold', 800]] as const).map(async ([name, weight]) => {
+      const file = new URL(`../node_modules/pretendard/dist/web/static/woff2/Pretendard-${name}.woff2`, import.meta.url);
+      return `@font-face{font-family:Pretendard;font-weight:${weight};src:url(data:font/woff2;base64,${(await readFile(file)).toString('base64')}) format('woff2')}`;
+    }),
+  )
+).join('');
 const ink = '#191b26';
 const muted = '#555969';
 const action = '#3f5595';
@@ -25,6 +33,7 @@ function resumeHtml(lang: Lang) {
       .map((e) => `<div class="row"><span class="date">${t(e.date)}</span><div><strong>${t(e.title)}</strong> · ${t(e.detail)}</div></div>`)
       .join('')}</section>`;
   return `<!doctype html><html lang="${lang}"><meta charset="utf-8"><title>${t(profile.name)} — ${t(labels.resume)}</title><style>
+    ${fontFaces}
     @page{size:A4;margin:12mm 14mm}
     *{box-sizing:border-box;margin:0}
     body{font:9pt/1.42 ${font};color:${ink};font-variant-numeric:tabular-nums;${lang === 'ko' ? 'word-break:keep-all;' : ''}}
@@ -78,6 +87,7 @@ function resumeHtml(lang: Lang) {
 async function ogHtml() {
   const portrait = (await readFile(new URL(`.${profile.portrait}`, publicDir))).toString('base64');
   return `<!doctype html><html><meta charset="utf-8"><style>
+    ${fontFaces}
     *{margin:0;box-sizing:border-box}
     body{width:1200px;height:630px;background:#fff;color:${ink};font-family:${font};display:flex;align-items:center;justify-content:space-between;padding:0 96px;border-bottom:16px solid ${action}}
     h1{font-size:96px;line-height:1.05;letter-spacing:-.035em}
@@ -96,6 +106,7 @@ try {
   const page = await browser.newPage();
   for (const lang of langs) {
     await page.setContent(resumeHtml(lang), { waitUntil: 'load' });
+    await page.evaluate(() => document.fonts.ready);
     const pdf = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true, tagged: true, outline: false });
     const pages = (await PDFDocument.load(pdf)).getPageCount();
     if (pages !== 1) throw new Error(`resume-${lang}.pdf has ${pages} pages; it must fit on one A4 page`);
@@ -105,6 +116,7 @@ try {
 
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(await ogHtml(), { waitUntil: 'load' });
+  await page.evaluate(() => document.fonts.ready);
   await writeFile(new URL('og.png', publicDir), await page.screenshot({ type: 'png' }));
   console.log('og.png: 1200x630');
 
