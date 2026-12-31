@@ -14,7 +14,7 @@
 :root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{scrollbar-color:var(--muted) var(--paper)}
-body{max-width:calc(var(--width) + 2 * var(--gutter));padding:var(--gap) var(--gutter) var(--end);margin:auto;background:var(--paper);color:var(--ink);font:var(--body)/var(--reading) "Avenir Next","Apple SD Gothic Neo",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;caret-color:var(--action)}
+body{max-width:calc(var(--width) + 2 * var(--gutter));padding:var(--gap) var(--gutter) var(--end);margin:auto;background:var(--paper);color:var(--ink);font:var(--body)/var(--reading) "Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;caret-color:var(--action)}
 html:lang(ko) body{word-break:keep-all}
 ::selection{color:var(--on);background:var(--action)}
 button,a{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:var(--s);min-height:var(--hit);font:inherit;font-weight:600;text-decoration:none;color:inherit;text-underline-offset:var(--u)}
